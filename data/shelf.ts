@@ -69,7 +69,7 @@ export function buildProjectPages(p: Project, n: number): Page[] {
       {
         type: "placeholder",
         title: `Project 0${n}`,
-        text: "A project will live here. Add its details in data/projects.ts and this book fills itself in.",
+        text: "This space is reserved for a project that is still being completed. Check back soon.",
       },
     ];
   }

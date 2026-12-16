@@ -1,3 +1,4 @@
+import { Portrait } from "./Portrait";
 import { LOWER_FLOOR } from "./layout";
 
 /** The static room: wall, window, shelf frame, things on top. No state except the lamp's pull cord. */
@@ -25,6 +26,7 @@ export function Room({ lamp, onToggleLamp }: { lamp: boolean; onToggleLamp: () =
       <rect x="-400" y="840" width="2400" height="140" fill="#1c1411" />
       <path d="M390 860 L1210 860 L1290 900 L310 900 Z" fill="#2a2420" />
 
+      <Portrait x={1270} y={300} lamp={lamp} />
       {/* window with dusk sky */}
       <g>
         <rect x="88" y="118" width="206" height="372" fill="#27342f" />

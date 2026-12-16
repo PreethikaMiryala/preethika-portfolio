@@ -32,7 +32,7 @@ function PageSlot({ book, index, side }: { book: Book; index: number; side: "lef
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28 }}
         >
-          {page ? <PageView page={page} number={index + 1} /> : <div className="flex h-full items-center justify-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#2a2119]/35">· the end ·</div>}
+          {page ? <PageView page={page} number={index + 1} /> : <div className="h-full" aria-hidden />}
         </motion.div>
       </AnimatePresence>
     </div>

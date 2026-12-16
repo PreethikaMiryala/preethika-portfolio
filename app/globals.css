@@ -17,6 +17,8 @@ body { font-family: var(--font-body); color: #f4ecda; -webkit-font-smoothing: an
 .book-inner:focus-visible rect:first-child { stroke: #f0d9a8; stroke-width: 3; }
 .cord, .tassel { cursor: pointer; transition: transform 0.15s ease; }
 .cord:active, .tassel:active { transform: translateY(10px); }
+@keyframes drift { 0% { transform: translate(0,0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(26px,-60px); opacity: 0; } }
+.mote { animation: drift 10s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
