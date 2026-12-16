@@ -44,8 +44,8 @@ describe("skills data", () => {
 });
 
 describe("projects data", () => {
-  it("ships only empty placeholder slots", () => {
-    expect(projects.length).toBeGreaterThanOrEqual(4);
+  it("ships only empty placeholder slots, at most three", () => {
+    expect(projects.length).toBeLessThanOrEqual(3);
     for (const p of projects) {
       expect(p.liveUrl).toBeUndefined();
       expect(p.githubUrl).toBeUndefined();

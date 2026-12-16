@@ -4,8 +4,6 @@ import "@fontsource/archivo-black";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { Cursor } from "@/components/ui/Cursor";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -23,20 +21,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: "Preethika Miryala — Portfolio 2026", description: site.intro },
 };
 
-export const viewport: Viewport = { themeColor: "#F8F7F3" };
+export const viewport: Viewport = { themeColor: "#2a2420" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <a
-          href="#main"
-          className="label sr-only focus:not-sr-only fixed left-3 top-3 z-[100] bg-ink px-3 py-2 text-ivory"
-        >
-          Skip to content
-        </a>
-        <SmoothScroll>{children}</SmoothScroll>
-        <Cursor />
+        {children}
       </body>
     </html>
   );

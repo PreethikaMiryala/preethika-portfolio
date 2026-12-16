@@ -32,3 +32,10 @@ Training items use `kind: "training"` and are shown separately as learning, neve
 ### Add a project
 Replace a "Coming soon" entry in `data/projects.ts` with real details (title, overview, problem, features, stack,
 contribution, image, `liveUrl`, `githubUrl`). Missing links are simply not shown. Append more entries to add more panels.
+
+
+## Redesign: the library
+
+The site is now a single illustrated room (`components/library/`). Pull the cord to turn the light on, hover a book for a preview, click it to zoom in and open it.
+Book content lives in `data/` (`internship.ts`, `projects.ts`, `about.ts`, `skills.ts`, `education.ts`) and is turned into pages by `data/shelf.ts`.
+Add `public/photo.png` and `public/resume.pdf` when you have them.
