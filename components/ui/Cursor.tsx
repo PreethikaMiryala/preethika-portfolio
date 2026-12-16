@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 export function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -13,6 +14,7 @@ export function Cursor() {
     document.documentElement.classList.add("has-cursor");
     let x = 0, y = 0, rx = 0, ry = 0, raf = 0;
     const move = (e: PointerEvent) => {
+      if (root.current) root.current.style.opacity = "1";
       x = e.clientX;
       y = e.clientY;
       if (dot.current) dot.current.style.transform = `translate(${x}px,${y}px)`;
@@ -36,7 +38,7 @@ export function Cursor() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden [@media(pointer:fine)]:block">
+    <div ref={root} aria-hidden style={{ opacity: 0 }} className="pointer-events-none fixed left-0 top-0 z-[200] hidden [@media(pointer:fine)]:block">
       <div ref={dot} className="absolute -left-[3px] -top-[3px] h-[6px] w-[6px] rounded-full bg-ink" />
       <div
         ref={ring}
