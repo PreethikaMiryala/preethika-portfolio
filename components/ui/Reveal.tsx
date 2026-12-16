@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 type Props = {
@@ -13,16 +14,19 @@ type Props = {
 
 export function Reveal({ children, as = "div", delay = 0, className = "", variant = "mask" }: Props) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  // Observe the clipping wrapper, not the translated child: a child pushed outside an
+  // overflow-hidden parent never counts as intersecting.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const Tag = motion[as];
   if (variant === "mask") {
     const Outer = as === "span" ? "span" : "div";
     return (
-      <Outer className={`block overflow-hidden ${className}`}>
+      <Outer ref={ref as never} className={`block overflow-hidden ${className}`}>
         <Tag
           className="block"
           initial={reduced ? false : { y: "105%" }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, margin: "-8% 0px" }}
+          animate={{ y: reduced || inView ? 0 : "105%" }}
           transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
