@@ -9,7 +9,13 @@ const bg = { blue: "bg-blue", beige: "bg-beige", sage: "bg-sage", rose: "bg-rose
 // Staggered heights give the row an editorial, uneven skyline on desktop.
 const offsets = ["md:mt-0", "md:mt-16", "md:mt-6", "md:mt-24"];
 
-export function Projects({ items = projects }: { items?: Project[] }) {
+const MIN_SLOTS = 4;
+const COLORS: Project["color"][] = ["blue", "beige", "sage", "rose"];
+
+export function Projects({ items: given = projects }: { items?: Project[] }) {
+  // Always show at least four slots so the composition holds with few or no projects.
+  const items = [...given];
+  while (items.length < MIN_SLOTS) items.push({ id: `slot-${items.length}`, title: "Coming soon", color: COLORS[items.length % 4] });
   const [open, setOpen] = useState<Project | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
 

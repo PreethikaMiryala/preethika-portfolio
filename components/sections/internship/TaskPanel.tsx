@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Task } from "@/data/types";
 import { categories } from "@/data/internship";
+import { useDialog } from "@/lib/useDialog";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -18,20 +19,8 @@ function Panel({ task, onClose }: { task: Task; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    closeBtn.current?.focus();
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return onClose();
-      if (e.key !== "Tab" || !ref.current) return;
-      const f = ref.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
-      if (!f.length) return;
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [onClose]);
+  useDialog(ref, onClose);
+  useEffect(() => closeBtn.current?.focus(), []);
 
   const cat = categories.find((c) => c.id === task.category);
   const isTraining = task.kind === "training";
@@ -52,7 +41,7 @@ function Panel({ task, onClose }: { task: Task; onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="task-panel-title"
         data-lenis-prevent
-        className="absolute bottom-0 right-0 max-h-[88svh] w-full overflow-y-auto border-t border-ink bg-ivory p-6 md:top-0 md:max-h-none md:w-[min(560px,100%)] md:border-l md:border-t-0 md:p-10"
+        tabIndex={-1} className="absolute bottom-0 right-0 max-h-[88svh] w-full overflow-y-auto border-t border-ink bg-ivory p-6 md:top-0 md:max-h-none md:w-[min(560px,100%)] md:border-l md:border-t-0 md:p-10"
         initial={{ y: "100%", x: 0 }}
         animate={{ y: 0, x: 0 }}
         exit={{ y: "100%" }}
@@ -88,9 +77,14 @@ function Panel({ task, onClose }: { task: Task; onClose: () => void }) {
           )}
           {task.outcome && <Field label="Outcome"><p className="leading-relaxed">{task.outcome}</p></Field>}
           <Field label="Screenshots">
-            <div className="flex aspect-[16/9] items-center justify-center bg-beige/60">
-              <span className="label text-ink/50">{task.media ? "Screenshot" : "Screenshot placeholder"}</span>
-            </div>
+            {task.media ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={task.media} alt={`${task.title} screenshot`} className="w-full" loading="lazy" />
+            ) : (
+              <div className="flex aspect-[16/9] items-center justify-center bg-beige/60">
+                <span className="label text-ink/50">Screenshot placeholder</span>
+              </div>
+            )}
           </Field>
         </div>
       </motion.div>

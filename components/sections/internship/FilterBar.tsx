@@ -21,7 +21,7 @@ export function FilterBar({ value, onChange, tasks }: { value: Filter; onChange:
             }`}
           >
             {f.label}
-            <sup aria-hidden className="ml-1.5 opacity-60">{filterTasks(tasks, f.id).length}</sup>
+            <sup aria-hidden className="ml-1.5 opacity-60">{filterTasks(tasks, f.id).filter((t) => f.id === "training" || t.kind === "work").length}</sup>
           </button>
         );
       })}

@@ -6,7 +6,7 @@ const items = [
   { n: "02", label: "Platforms", href: "#int-platforms", pos: "left-[22%] top-[58%]" },
   { n: "03", label: "Tasks", href: "#int-tasks", pos: "left-[46%] top-[0%]" },
   { n: "04", label: "Automation", href: "#int-tasks", pos: "left-[62%] top-[58%]", filter: "automation" },
-  { n: "05", label: "Learnings", href: "#int-learnings", pos: "left-[84%] top-[2%]" },
+  { n: "05", label: "Learnings", href: "#int-learnings", pos: "left-[84%] top-[2%]", filter: "all" },
 ];
 
 export function JourneyIndex() {

@@ -40,7 +40,7 @@ export function CategoryRail({
           })}
         </ul>
       </div>
-      <p className="label mt-6 text-ink/50" aria-live="polite">{Math.round(progress * 100)}% explored</p>
+      <p className="label mt-6 text-ink/50">{Math.round(progress * 100)}% explored</p>
     </nav>
   );
 }

@@ -157,13 +157,13 @@ const drafts: Draft[] = [
     id: "finance-dashboard", category: "dashboards", featured: true,
     title: "Finance Dashboard Development",
     summary: "Worked on building a dashboard for the finance team to support reporting and operational visibility.",
-    tools: ["Dashboard"],
+    tools: [],
   },
   {
     id: "live-dashboard", category: "dashboards",
     title: "New Live Dashboard Updates",
     summary: "Worked with brand details and data-related updates in the new live dashboard.",
-    tools: ["Dashboard"],
+    tools: [],
   },
   {
     id: "documentation", category: "dashboards",
@@ -188,7 +188,7 @@ const drafts: Draft[] = [
     id: "account-emails", category: "support",
     title: "Account Creation Communication",
     summary: "Handled account-creation email communication.",
-    tools: ["Email"],
+    tools: [],
   },
   {
     id: "platform-issues", category: "support",

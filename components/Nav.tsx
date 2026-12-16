@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Download } from "lucide-react";
 import { site } from "@/data/site";
+import { ResumeButton } from "@/components/ui/ResumeButton";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -48,13 +49,11 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href={site.resumeUrl}
-            download
-            className="label hidden items-center gap-2 border border-ink px-3 py-2 transition-colors hover:bg-ink hover:text-ivory sm:inline-flex"
-          >
-            Resume <Download size={12} aria-hidden />
-          </a>
+          <span className="hidden sm:inline-flex">
+            <ResumeButton className="label inline-flex items-center gap-2 border border-ink px-3 py-2 transition-colors hover:bg-ink hover:text-ivory">
+              Resume <Download size={12} aria-hidden />
+            </ResumeButton>
+          </span>
           <button
             className="lg:hidden"
             aria-expanded={open}
@@ -83,9 +82,9 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <a href={site.resumeUrl} download className="label inline-flex w-fit items-center gap-2 border border-ink px-4 py-3">
+          <ResumeButton className="label inline-flex w-fit items-center gap-2 border border-ink px-4 py-3">
             Download resume <Download size={12} aria-hidden />
-          </a>
+          </ResumeButton>
         </div>
       )}
     </header>

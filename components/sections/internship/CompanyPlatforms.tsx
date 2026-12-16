@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { company, platforms, tasks } from "@/data/internship";
 
-const count = (p: string) => tasks.filter((t) => t.tools.some((x) => x.toLowerCase().startsWith(p.toLowerCase()))).length;
+const count = (p: string) => tasks.filter((t) => t.kind === "work" && t.tools.some((x) => x.toLowerCase().startsWith(p.toLowerCase()))).length;
 
 export function CompanyPlatforms() {
   return (

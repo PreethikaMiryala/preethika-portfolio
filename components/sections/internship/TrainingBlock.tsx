@@ -4,7 +4,7 @@ import type { Task } from "@/data/types";
 export function TrainingBlock({ items, onOpen }: { items: Task[]; onOpen: (t: Task, el: HTMLElement) => void }) {
   if (!items.length) return null;
   return (
-    <section id="int-learnings" className="scroll-mt-24 border border-ink bg-beige p-5 md:p-10">
+    <section id="int-learnings" data-cat="training" className="scroll-mt-24 border border-ink bg-beige p-5 md:p-10">
       <p className="label">05 — Learnings</p>
       <h3 className="mt-3 font-display text-5xl uppercase leading-[0.9] md:text-7xl">Training &amp; knowledge acquired</h3>
       <p className="mt-4 max-w-xl text-base leading-relaxed">

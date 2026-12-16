@@ -29,7 +29,12 @@ export function TaskEntry({ task, onOpen }: Props) {
           <Tags tools={task.tools} />
         </span>
         <span className={`relative flex aspect-[4/3] items-end p-3 md:col-span-4 ${accentSoft[task.category]}`}>
-          <span className="label text-ink/60">{task.media ? "Screenshot" : "Screenshot placeholder"}</span>
+          {task.media ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={task.media} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          ) : (
+            <span className="label text-ink/60">Screenshot placeholder</span>
+          )}
           <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-ink text-ivory transition-transform group-hover:rotate-90">
             <Plus size={16} aria-hidden />
           </span>

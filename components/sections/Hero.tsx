@@ -4,6 +4,7 @@ import { ArrowDownRight, Download } from "lucide-react";
 import { site } from "@/data/site";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { ResumeButton } from "@/components/ui/ResumeButton";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 // Per-letter tilt (deg) and vertical nudge (em) — fixed so the composition is art-directed, not random.
@@ -17,7 +18,7 @@ const L2 = [
 function Word({ text, spec, base }: { text: string; spec: number[][]; base: number }) {
   const reduced = useReducedMotion();
   return (
-    <h1 className="flex font-hero text-[13.4vw] uppercase leading-[0.85] tracking-[-0.03em] min-[1700px]:text-[230px]" aria-label={text}>
+    <div aria-hidden className="flex font-hero text-[13.4vw] uppercase leading-[0.85] tracking-[-0.03em] min-[1700px]:text-[230px]">
       {text.split("").map((ch, i) => {
         const [rot, y] = spec[i];
         return (
@@ -33,7 +34,7 @@ function Word({ text, spec, base }: { text: string; spec: number[][]; base: numb
           </motion.span>
         );
       })}
-    </h1>
+    </div>
   );
 }
 
@@ -54,6 +55,7 @@ export function Hero() {
         </motion.span>
       </div>
 
+      <h1 className="sr-only">Preethika Miryala</h1>
       <div className="relative my-auto py-6">
         <motion.span
           {...fade(0.9)}
@@ -94,13 +96,9 @@ export function Hero() {
             </a>
           </Magnetic>
           <Magnetic>
-            <a
-              href={site.resumeUrl}
-              download
-              className="label inline-flex items-center gap-2 border border-ink px-5 py-3.5 transition-colors hover:bg-ink hover:text-ivory"
-            >
+            <ResumeButton className="label inline-flex items-center gap-2 border border-ink px-5 py-3.5 transition-colors hover:bg-ink hover:text-ivory">
               Download resume <Download size={14} aria-hidden />
-            </a>
+            </ResumeButton>
           </Magnetic>
         </motion.div>
 

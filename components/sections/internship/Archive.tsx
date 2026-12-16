@@ -24,7 +24,12 @@ export function Archive({ tasks = allTasks }: { tasks?: Task[] }) {
   const filtered = useMemo(() => filterTasks(tasks, filter), [tasks, filter]);
   const work = filtered.filter((t) => t.kind === "work");
   const training = filtered.filter((t) => t.kind === "training");
-  const counts = useMemo(() => countByCategory(tasks), [tasks]);
+  // Same rule as the filter chips: a task counts under its category and any extra tags.
+  const counts = useMemo(() => {
+    const base = countByCategory(tasks);
+    for (const c of categories) base[c.id] = filterTasks(tasks, c.id).length;
+    return base;
+  }, [tasks]);
 
   // "Automation" link in the journey index sets the filter from outside.
   useEffect(() => {

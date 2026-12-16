@@ -24,16 +24,14 @@ export function Skills() {
         <Reveal as="h2" className="font-display text-[15vw] uppercase leading-[0.88] md:text-[9vw]">The toolkit</Reveal>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
-          <div role="tablist" aria-label="Skill groups" aria-orientation="vertical" className="lg:col-span-4">
+          <div role="group" aria-label="Skill groups" className="lg:col-span-4">
             {skillGroups.map((g, i) => {
               const Icon = icons[g.icon];
               const on = g.id === active;
               return (
                 <button
                   key={g.id}
-                  role="tab"
-                  id={`tab-${g.id}`}
-                  aria-selected={on}
+                  aria-pressed={on}
                   aria-controls="skills-panel"
                   type="button"
                   onClick={() => setActive(g.id)}
@@ -50,7 +48,7 @@ export function Skills() {
           </div>
 
           <div
-            id="skills-panel" role="tabpanel" aria-labelledby={`tab-${active}`}
+            id="skills-panel" role="region" aria-label={`${group.label} skills`}
             className="min-h-[22rem] lg:col-span-8"
           >
             <ul key={active} className="flex flex-wrap items-baseline gap-x-6 gap-y-2">

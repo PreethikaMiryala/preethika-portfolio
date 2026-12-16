@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import type { Project } from "@/data/types";
+import { useDialog } from "@/lib/useDialog";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -15,12 +16,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Panel({ project, onClose }: { project: Project; onClose: () => void }) {
   const closeBtn = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    closeBtn.current?.focus();
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [onClose]);
+  const ref = useRef<HTMLDivElement>(null);
+  useDialog(ref, onClose);
+  useEffect(() => closeBtn.current?.focus(), []);
 
   return (
     <div className="fixed inset-0 z-[90]">
@@ -30,6 +28,7 @@ function Panel({ project, onClose }: { project: Project; onClose: () => void }) 
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       />
       <motion.div
+        ref={ref}
         role="dialog" aria-modal="true" aria-labelledby="project-title" data-lenis-prevent
         className="absolute bottom-0 right-0 max-h-[90svh] w-full overflow-y-auto border-t border-ink bg-ivory p-6 md:top-0 md:max-h-none md:w-[min(640px,100%)] md:border-l md:border-t-0 md:p-10"
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
