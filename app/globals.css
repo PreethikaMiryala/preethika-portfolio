@@ -11,8 +11,11 @@ html, body { height: 100%; overflow: hidden; background: #2a2420; }
 body { font-family: var(--font-body); color: #f4ecda; -webkit-font-smoothing: antialiased; }
 ::selection { background: #8c4a2f; color: #f4ecda; }
 :focus-visible { outline: 2px solid #f0d9a8; outline-offset: 2px; }
-.book-inner { transition: transform 0.28s ease; cursor: pointer; }
-.book-inner[data-hover="true"] { transform: translateY(-14px); }
+.book-inner { cursor: pointer; }
+.book-inner { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.book-inner[data-hover="true"] { transform: translateY(-22px); }
+@keyframes labelIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes previewIn { from { opacity: 0; transform: scale(0.9) translateY(12px); } to { opacity: 1; transform: none; } }
 .book-inner:focus-visible { outline: none; }
 .book-inner:focus-visible rect:first-child { stroke: #f0d9a8; stroke-width: 3; }
 .cord, .tassel { cursor: pointer; transition: transform 0.15s ease; }

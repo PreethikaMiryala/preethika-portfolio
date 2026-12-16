@@ -1,12 +1,11 @@
 "use client";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useAnimationControls } from "framer-motion";
-import { Lightbulb } from "lucide-react";
 import { buildBooks } from "@/data/shelf";
 import { initialScene, sceneReducer } from "@/lib/scene";
 import { ResumeButton } from "@/components/ui/ResumeButton";
 import { Scene } from "./Scene";
-import { HoverCard } from "./HoverCard";
+import { BookPreview, HoverLabel } from "./HoverCard";
 import { BookViewer } from "./BookViewer";
 import { useViewport } from "./useViewport";
 
@@ -17,6 +16,7 @@ export function Library() {
   const [state, dispatch] = useReducer(sceneReducer, initialScene);
   const [hoverRect, setHoverRect] = useState<DOMRect | null>(null);
   const [viewer, setViewer] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
   const { w: vw, h: vh } = useViewport();
   const controls = useAnimationControls();
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -43,11 +43,24 @@ export function Library() {
     setHoverRect(id ? rect : null);
   }, []);
 
+  // Clicking a book shows its cover first; "Open" on the cover zooms in and opens it.
   const onOpen = useCallback((id: string) => {
     lastFocus.current = document.activeElement as HTMLElement | null;
     setHoverRect(null);
-    dispatch({ type: "open", id });
+    setPreview(id);
   }, []);
+  const confirmOpen = () => {
+    const id = preview;
+    setPreview(null);
+    if (id) dispatch({ type: "open", id });
+  };
+  const previewBook = preview ? books.find((b) => b.id === preview) ?? null : null;
+  useEffect(() => {
+    if (!previewBook) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setPreview(null);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [previewBook]);
 
   const openFromNav = (id: string) => {
     lastFocus.current = document.activeElement as HTMLElement | null;
@@ -69,7 +82,6 @@ export function Library() {
     dispatch({ type: "turn", dir, step: vw >= 860 ? 2 : 1, total: openBook.pages.length });
   }, [openBook, vw]);
 
-  const chip = "flex h-8 items-center gap-1.5 border border-[#f0d9a8]/40 bg-[#17120e]/70 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f4ecda] backdrop-blur hover:bg-[#f4ecda] hover:text-[#17120e]";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -88,14 +100,19 @@ export function Library() {
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f0d9a8]/80">Portfolio · 2026</p>
         </header>
 
-        <nav aria-label="Portfolio" className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 flex-wrap items-center justify-center gap-2" style={{ opacity: viewer ? 0 : 1, pointerEvents: viewer ? "none" : "auto", transition: "opacity .4s" }}>
-          <button type="button" className={chip} onClick={() => dispatch({ type: "toggleLamp" })} aria-pressed={state.lamp}>
-            <Lightbulb size={13} aria-hidden /> Light {state.lamp ? "off" : "on"}
-          </button>
-          <button type="button" className={chip} onClick={() => openFromNav("about")}>About</button>
-          <button type="button" className={chip} onClick={() => openFromNav("contact")}>Contact</button>
-          <ResumeButton className={chip}>Resume</ResumeButton>
+        <nav aria-label="Sections" className="absolute left-5 top-4 z-10 flex gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#f4ecda]/85" style={{ opacity: viewer ? 0 : 1, transition: "opacity .4s", pointerEvents: viewer ? "none" : "auto" }}>
+          <button type="button" className="hover:text-[#f0d9a8]" onClick={() => openFromNav("about")}>About</button>
+          <button type="button" className="hover:text-[#f0d9a8]" onClick={() => openFromNav("contact")}>Contact</button>
         </nav>
+        <div className="absolute right-5 top-4 z-10 flex items-center gap-3" style={{ opacity: viewer ? 0 : 1, transition: "opacity .4s", pointerEvents: viewer ? "none" : "auto" }}>
+          <button type="button" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f4ecda]/85 hover:text-[#f0d9a8]" onClick={() => dispatch({ type: "toggleLamp" })} aria-pressed={state.lamp}>
+            Light {state.lamp ? "off" : "on"}
+          </button>
+          <ResumeButton className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f4ecda]/85 hover:text-[#f0d9a8] disabled:opacity-40">Resume</ResumeButton>
+        </div>
+        <p className="pointer-events-none absolute bottom-5 left-5 z-10 font-display text-[15px] uppercase leading-tight text-[#f4ecda]/85" style={{ opacity: viewer ? 0 : 1, transition: "opacity .4s" }}>
+          Preethika<br /><span className="font-mono text-[10px] normal-case tracking-normal text-[#f0d9a8]/70">Miryala · Hyderabad</span>
+        </p>
 
         {!state.lamp && (
           <p className="pointer-events-none absolute left-1/2 top-[44%] z-10 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f0d9a8]/80">
@@ -103,7 +120,8 @@ export function Library() {
           </p>
         )}
 
-        {hoverBook && hoverRect && !state.open && <HoverCard book={hoverBook} rect={hoverRect} vw={vw} />}
+        {hoverBook && hoverRect && !state.open && !previewBook && <HoverLabel book={hoverBook} />}
+        {previewBook && !state.open && <BookPreview book={previewBook} onOpen={confirmOpen} onDismiss={() => setPreview(null)} />}
 
         <AnimatePresence>
           {openBook && viewer && (

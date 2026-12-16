@@ -30,7 +30,7 @@ function DecorBook({ d, x, floor }: { d: Decor; x: number; floor: number }) {
   );
 }
 
-function Spine({ b, lamp, index }: { b: Book; lamp: boolean; index: number }) {
+function Spine({ b, index }: { b: Book; index: number }) {
   const { w, h, color, ink } = b.look;
   const fat = b.kind === "internship";
   const title = b.title.toUpperCase();
@@ -50,8 +50,8 @@ function Spine({ b, lamp, index }: { b: Book; lamp: boolean; index: number }) {
           <rect x={6} y={h - 31} width={w - 12} height={1.5} fill={ink} opacity="0.7" />
         </>
       )}
-      <g style={{ opacity: lamp ? 1 : 0.1, transition: "opacity 0.9s" }} fill={ink}>
-        {!fat && <text x={w / 2} y={16} textAnchor="middle" fontSize="8" fontFamily="var(--font-mono)" opacity="0.7">{String(index + 1).padStart(2, "0")}</text>}
+      <g fill={ink}>
+        {!fat && <text x={w / 2} y={16} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" opacity="0.9">{String(index + 1).padStart(2, "0")}</text>}
         <text transform={`translate(${fat ? w / 2 + 8 : w / 2 + size * 0.34},${fat ? 46 : 28}) rotate(90)`} fontFamily="var(--font-display)" fontSize={size} letterSpacing="1.4">
           {title}
         </text>
@@ -63,8 +63,9 @@ function Spine({ b, lamp, index }: { b: Book; lamp: boolean; index: number }) {
   );
 }
 
-export function Books({ books, lamp, hovered, onHover, onOpen }: Props) {
-  const content = books.filter((b) => b.kind !== "project");
+export function Books({ books, hovered, onHover, onOpen }: Props) {
+  // Required sections first, the internship last, so it sits at the end of the shelf.
+  const content = [...books.filter((b) => b.kind !== "project" && b.kind !== "internship"), ...books.filter((b) => b.kind === "internship")];
   const projects = books.filter((b) => b.kind === "project");
 
   const upperItems = [...upperLeftBefore.map((d) => ({ d })), ...content.map((b) => ({ b })), ...upperLeftAfter.map((d) => ({ d }))];
@@ -86,7 +87,7 @@ export function Books({ books, lamp, hovered, onHover, onOpen }: Props) {
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen(b.id))}
       >
         <rect width={b.look.w} height={b.look.h} fill="transparent" />
-        <Spine b={b} lamp={lamp} index={i} />
+        <Spine b={b} index={i} />
       </g>
     </g>
   );
